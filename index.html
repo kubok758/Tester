@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Статический тестер HTML и Python файлов для GitHub Pages: загрузите файл, нажмите Запустить и смотрите превью или консоль."
+    />
+    <title>HTML/Python Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero" aria-labelledby="page-title">
+        <div class="hero__copy">
+          <p class="eyebrow">Статический тестер файлов для GitHub Pages</p>
+          <h1 id="page-title">Запускай HTML и Python прямо в браузере</h1>
+          <p>
+            Загрузи файл, нажми «Запустить»: HTML откроется в предпросмотре,
+            а Python — в консоли с выводом <code>print()</code>, ошибками и stdin.
+            Работает на GitHub Pages без backend-сервера.
+          </p>
+        </div>
+        <div class="hero__card" aria-label="Поддерживаемые режимы">
+          <span>HTML preview</span>
+          <span>Python console</span>
+          <span>GitHub Pages ready</span>
+          <span>Mobile + desktop</span>
+        </div>
+      </header>
+
+      <main class="workspace" aria-label="Рабочая область тестера">
+        <section class="panel panel--controls" aria-labelledby="controls-title">
+          <div class="panel__header">
+            <div>
+              <p class="panel__kicker">Шаг 1</p>
+              <h2 id="controls-title">Загрузить файл</h2>
+            </div>
+            <span id="fileMode" class="pill pill--muted">Нет файла</span>
+          </div>
+
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <input
+              id="fileInput"
+              type="file"
+              accept=".html,.htm,.py,text/html,text/x-python,text/plain"
+            />
+            <span class="drop-zone__icon" aria-hidden="true">⇧</span>
+            <span class="drop-zone__title">Перетащи файл сюда</span>
+            <span class="drop-zone__text">или нажми, чтобы выбрать .html, .htm или .py</span>
+          </label>
+
+          <div id="fileMeta" class="file-meta" aria-live="polite">Файл не выбран</div>
+
+          <div class="button-row" aria-label="Кнопки запуска">
+            <button id="runButton" class="button button--primary" type="button" disabled>
+              ▶ Запустить
+            </button>
+            <button id="stopButton" class="button button--danger" type="button" disabled>
+              ■ Остановить
+            </button>
+            <button id="clearButton" class="button button--ghost" type="button">
+              Очистить
+            </button>
+          </div>
+
+          <label id="stdinGroup" class="stdin-group" for="stdinInput" hidden>
+            <span>stdin для Python</span>
+            <textarea
+              id="stdinInput"
+              rows="5"
+              placeholder="Одна строка = один ответ для input()&#10;Например:&#10;Артём&#10;25"
+            ></textarea>
+          </label>
+
+          <div class="note">
+            <strong>Как работает:</strong> сайт полностью статический. HTML запускается в sandbox iframe, Python — в Web Worker через
+            Pyodide. Для Python нужен интернет, чтобы загрузить runtime с CDN.
+          </div>
+        </section>
+
+        <section class="panel panel--editor" aria-labelledby="editor-title">
+          <div class="panel__header">
+            <div>
+              <p class="panel__kicker">Шаг 2</p>
+              <h2 id="editor-title">Код файла</h2>
+            </div>
+            <span id="editorStatus" class="pill">Готов</span>
+          </div>
+          <textarea
+            id="codeEditor"
+            class="code-editor"
+            spellcheck="false"
+            placeholder="Здесь появится код загруженного файла. Его можно отредактировать перед запуском."
+          ></textarea>
+        </section>
+
+        <section class="panel panel--output" aria-labelledby="output-title">
+          <div class="panel__header panel__header--tabs">
+            <div>
+              <p class="panel__kicker">Шаг 3</p>
+              <h2 id="output-title">Результат</h2>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Переключатель результата">
+              <button
+                id="previewTab"
+                class="tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="previewPane"
+                data-target="preview"
+              >
+                Превью
+              </button>
+              <button
+                id="consoleTab"
+                class="tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="consolePane"
+                data-target="console"
+              >
+                Консоль
+              </button>
+            </div>
+          </div>
+
+          <div class="output-view">
+            <div id="previewPane" class="output-pane is-active" role="tabpanel" aria-labelledby="previewTab">
+              <iframe
+                id="previewFrame"
+                title="Предпросмотр HTML"
+                sandbox="allow-scripts allow-forms allow-modals allow-popups"
+              ></iframe>
+              <div id="previewEmpty" class="empty-state">
+                HTML-превью появится здесь после запуска .html файла.
+              </div>
+            </div>
+
+            <div id="consolePane" class="output-pane" role="tabpanel" aria-labelledby="consoleTab">
+              <div id="consoleOutput" class="console-output" role="log" aria-live="polite">
+                <div class="console-line console-line--muted">
+                  Консоль появится здесь после запуска Python или после console.log() в HTML.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
